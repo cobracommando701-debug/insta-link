@@ -1,601 +1,203 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Riya Sharma VIP • Exclusive Access</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <style>
-        :root {
-            --bg-dark: #050508;
-            --card-bg: rgba(20, 20, 32, 0.78);
-            --glass-border: rgba(255, 255, 255, 0.14);
-            --neon-pink: #ff006e;
-            --neon-purple: #8338ec;
-            --neon-orange: #ff5e00;
-            --neon-cyan: #00f5d4;
-            --online-green: #00e676;
-            --text-main: #ffffff;
-            --text-muted: #b4b4c7;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Outfit', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Bengali', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html, body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            min-height: 100vh;
-            width: 100%;
-            overflow-x: hidden;
-        }
-
-        body {
-            display: flex;
-            justify-content: center;
-            position: relative;
-        }
-
-        /* Futuristic Animated Aurora Background */
-        .cyber-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 0;
-            overflow: hidden;
-            pointer-events: none;
-            background: radial-gradient(circle at 50% 0%, #1d0c35 0%, #050508 65%);
-        }
-
-        .cyber-grid {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 36px 36px;
-        }
-
-        .aurora-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.4;
-            animation: floatOrb 12s ease-in-out infinite alternate;
-        }
-
-        .orb-1 { width: 280px; height: 280px; background: var(--neon-pink); top: -70px; left: -70px; }
-        .orb-2 { width: 300px; height: 300px; background: var(--neon-purple); top: 35%; right: -100px; animation-delay: -4s; }
-        .orb-3 { width: 220px; height: 220px; background: var(--neon-cyan); bottom: -50px; left: 15%; opacity: 0.22; animation-delay: -8s; }
-
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(24px, 30px) scale(1.1); }
-        }
-
-        /* Main Container */
-        .profile-wrapper {
-            width: 100%;
-            max-width: 460px;
-            min-height: 100vh;
-            position: relative;
-            z-index: 2;
-            background: linear-gradient(180deg, rgba(16, 16, 26, 0.78) 0%, rgba(7, 7, 12, 0.95) 100%);
-            border-left: 1px solid rgba(255, 255, 255, 0.07);
-            border-right: 1px solid rgba(255, 255, 255, 0.07);
-            box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
-            padding-bottom: 44px;
-        }
-
-        /* Top Bar: Online Pill + Language Switcher */
-        .top-floating-bar {
-            position: absolute;
-            top: 14px;
-            left: 14px;
-            right: 14px;
-            z-index: 30;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            pointer-events: none;
-        }
-
-        .live-pill {
-            pointer-events: auto;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            background: rgba(10, 10, 18, 0.82);
-            border: 1px solid rgba(0, 230, 118, 0.5);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            color: #eafff3;
-            box-shadow: 0 4px 16px rgba(0, 230, 118, 0.25);
-        }
-
-        .live-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--online-green);
-            box-shadow: 0 0 8px var(--online-green);
-            animation: pulseGreen 1.8s infinite;
-        }
-
-        @keyframes pulseGreen {
-            0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.8); }
-            70% { box-shadow: 0 0 0 8px rgba(0, 230, 118, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
-        }
-
-        /* Language Switcher */
-        .vip-lang-switcher { position: relative; pointer-events: auto; }
-
-        .vip-lang-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 7px 13px;
-            border-radius: 999px;
-            background: rgba(12, 12, 22, 0.85);
-            border: 1px solid rgba(255, 0, 110, 0.6);
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 18px rgba(255, 0, 110, 0.32);
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-
-        .vip-lang-btn:hover, .vip-lang-btn:active {
-            transform: scale(1.03);
-            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
-        }
-
-        .vip-lang-btn i.globe-icon { color: #ff4d94; font-size: 13px; }
-        .vip-lang-btn:hover i.globe-icon { color: #ffffff; }
-
-        .vip-lang-menu {
-            display: none;
-            position: absolute;
-            top: calc(100% + 8px);
-            right: 0;
-            width: 225px;
-            max-height: 320px;
-            overflow: hidden;
-            flex-direction: column;
-            background: rgba(14, 14, 24, 0.98);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 16px;
-            padding: 8px;
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.9);
-            z-index: 40;
-        }
-
-        [dir="rtl"] .vip-lang-menu { right: auto; left: 0; }
-        .vip-lang-menu.open { display: flex; }
-
-        .vip-lang-search-box { position: relative; margin-bottom: 6px; }
-        .vip-lang-search-box i {
-            position: absolute;
-            left: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 11px;
-            color: #9ca3af;
-            pointer-events: none;
-        }
-
-        .vip-lang-search-input {
-            width: 100%;
-            padding: 7px 10px 7px 29px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            background: rgba(255, 255, 255, 0.07);
-            color: #ffffff;
-            font-size: 12px;
-            outline: none;
-        }
-
-        .vip-lang-search-input:focus { border-color: var(--neon-pink); }
-
-        .vip-lang-list {
-            overflow-y: auto;
-            max-height: 255px;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .vip-lang-option {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 8px 10px;
-            border: none;
-            background: transparent;
-            color: #e4e4e7;
-            font-size: 12.5px;
-            font-weight: 500;
-            border-radius: 10px;
-            cursor: pointer;
-            text-align: left;
-        }
-
-        .vip-lang-option:hover { background: rgba(255, 0, 110, 0.24); color: #ffffff; }
-        .vip-lang-option.active {
-            background: linear-gradient(90deg, rgba(255, 0, 110, 0.35), rgba(131, 56, 236, 0.3));
-            color: #ffffff;
-            font-weight: 600;
-        }
-
-        .vip-lang-option .check-mark { color: var(--neon-cyan); font-size: 11px; display: none; }
-        .vip-lang-option.active .check-mark { display: inline-block; }
-
-        /* 1. Cover Photo */
-        .cover-link {
-            display: block;
-            width: 100%;
-            height: 220px;
-            position: relative;
-            overflow: hidden;
-            text-decoration: none;
-            background: linear-gradient(135deg, #240b36, #c31432);
-        }
-
-        .cover-link img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-            filter: brightness(0.9) contrast(1.05);
-        }
-
-        .cover-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(180deg, rgba(5, 5, 8, 0.4) 0%, transparent 40%, rgba(12, 12, 20, 0.98) 100%);
-            pointer-events: none;
-        }
-
-        /* 2. Profile DP & Bio */
-        .profile-header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-top: -74px;
-            position: relative;
-            z-index: 10;
-            padding: 0 20px;
-            text-align: center;
-        }
-
-        .dp-wrapper {
-            position: relative;
-            width: 134px;
-            height: 134px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-        }
-
-        .dp-neon-ring {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            border-radius: 50%;
-            background: conic-gradient(from 0deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan), var(--neon-orange), var(--neon-pink));
-            animation: spinRing 4.5s linear infinite;
-            box-shadow: 0 0 28px rgba(255, 0, 110, 0.48);
-        }
-
-        @keyframes spinRing { to { transform: rotate(360deg); } }
-
-        .dp-inner {
-            position: relative;
-            z-index: 2;
-            width: 126px;
-            height: 126px;
-            border-radius: 50%;
-            padding: 3px;
-            background: #0c0c14;
-            overflow: hidden;
-        }
-
-        .dp-inner img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            display: block;
-            background: #1a1a24;
-        }
-
-        .online-badge {
-            position: absolute;
-            bottom: 8px;
-            right: 8px;
-            z-index: 4;
-            width: 22px;
-            height: 22px;
-            background-color: var(--online-green);
-            border: 3.5px solid #0c0c14;
-            border-radius: 50%;
-            box-shadow: 0 0 12px var(--online-green);
-            animation: pulseGreen 2s infinite;
-        }
-
-        .profile-name {
-            margin-top: 14px;
-            font-size: 24px;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: 0.3px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-shadow: 0 2px 14px rgba(255, 0, 110, 0.35);
-        }
-
-        .verified-icon {
-            font-size: 18px;
-            color: #38bdf8;
-            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.65));
-        }
-
-        .vip-stats-row {
-            margin-top: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .stat-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 4px 11px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 600;
-            color: #e2e8f0;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .stat-chip i { color: var(--neon-pink); font-size: 10px; }
-        .stat-chip.cyan i { color: var(--neon-cyan); }
-
-        .profile-bio {
-            margin-top: 12px;
-            font-size: 13.5px;
-            color: var(--text-muted);
-            max-width: 350px;
-            line-height: 1.55;
-        }
-
-        /* 3. Futuristic Buttons (Always Visible - No opacity:0 trap) */
-        .links-container {
-            margin-top: 24px;
-            padding: 0 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .link-btn {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            padding: 12px 14px;
-            background: var(--card-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 18px;
-            text-decoration: none;
-            color: #ffffff;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
-        }
-
-        .link-btn::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 65%;
-            height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-            transform: skewX(-22deg);
-            transition: left 0.65s ease;
-            pointer-events: none;
-        }
-
-        .link-btn:hover::before { left: 145%; }
-
-        .link-btn:hover, .link-btn:active {
-            transform: translateY(-2px) scale(1.01);
-            background: rgba(255, 0, 110, 0.18);
-            border-color: rgba(255, 0, 110, 0.7);
-            box-shadow: 0 10px 26px rgba(255, 0, 110, 0.28);
-        }
-
-        .link-btn.highlight {
-            background: linear-gradient(135deg, rgba(255, 0, 110, 0.3) 0%, rgba(131, 56, 236, 0.28) 55%, rgba(255, 94, 0, 0.22) 100%);
-            border: 1px solid rgba(255, 0, 110, 0.85);
-            box-shadow: 0 8px 28px rgba(255, 0, 110, 0.3);
-        }
-
-        .link-btn.highlight::before { animation: autoShimmer 3.8s infinite; }
-
-        @keyframes autoShimmer {
-            0%, 60% { left: -120%; }
-            100% { left: 150%; }
-        }
-
-        .btn-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
-        .btn-thumb-wrap { position: relative; width: 52px; height: 52px; flex-shrink: 0; }
-
-        .btn-thumb {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            object-fit: cover;
-            background: #1f1f2e;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            display: block;
-        }
-
-        .btn-fallback-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 21px;
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-text-group { display: flex; flex-direction: column; text-align: left; min-width: 0; }
-        .btn-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-        .btn-title { font-size: 15px; font-weight: 700; color: #ffffff; line-height: 1.25; }
-
-        .hot-badge {
-            font-size: 9.5px;
-            font-weight: 800;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            padding: 2px 7px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--neon-pink), var(--neon-orange));
-            color: #ffffff;
-        }
-
-        .btn-subtitle { font-size: 12px; color: #cbd5e1; margin-top: 3px; line-height: 1.3; }
-
-        .btn-arrow {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            color: #ff4d94;
-            flex-shrink: 0;
-            margin-left: 10px;
-            transition: all 0.22s ease;
-        }
-
-        .link-btn:hover .btn-arrow {
-            transform: translateX(4px);
-            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
-            color: #ffffff;
-        }
-
-        [dir="rtl"] .btn-text-group { text-align: right; }
-        [dir="rtl"] .btn-arrow { margin-left: 0; margin-right: 10px; }
-        [dir="rtl"] .link-btn:hover .btn-arrow { transform: translateX(-4px); }
-
-        /* Clickable Direct Telegram Banner */
-        .trust-banner {
-            margin: 22px 18px 0;
-            padding: 13px 16px;
-            border-radius: 15px;
-            background: linear-gradient(90deg, rgba(0, 245, 212, 0.12), rgba(56, 189, 248, 0.14));
-            border: 1px solid rgba(0, 245, 212, 0.38);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: #e0f2fe;
-            text-decoration: none;
-        }
-
-        .trust-banner i { color: #38bdf8; font-size: 17px; }
-
-        .footer {
-            margin-top: 26px;
-            text-align: center;
-            font-size: 11.5px;
-            color: #64748b;
-            padding: 0 16px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Riya Sharma VIP • Exclusive Access</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--bg:#050508;--card:rgba(20,20,34,.8);--bdr:rgba(255,255,255,.14);--pink:#ff006e;--purple:#8338ec;--orange:#ff5e00;--cyan:#00f5d4;--green:#00e676;--muted:#b4b4c7}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit','Noto Sans Devanagari',sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:#fff;min-height:100vh;width:100%;overflow-x:hidden}
+body{display:flex;justify-content:center;position:relative}
+.cyber-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 0%,#1d0c35 0%,#050508 65%)}
+.cyber-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:36px 36px}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.38;animation:flt 12s ease-in-out infinite alternate}
+.o1{width:260px;height:260px;background:var(--pink);top:-60px;left:-60px}
+.o2{width:280px;height:280px;background:var(--purple);top:38%;right:-100px;animation-delay:-4s}
+@keyframes flt{to{transform:translate(22px,28px) scale(1.1)}}
+.wrap{width:100%;max-width:460px;min-height:100vh;position:relative;z-index:2;background:linear-gradient(180deg,rgba(16,16,26,.78) 0%,rgba(7,7,12,.96) 100%);border-inline:1px solid rgba(255,255,255,.07);padding-bottom:40px}
+.top-bar{position:absolute;top:14px;left:14px;right:14px;z-index:30;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.live-pill{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(10,10,18,.84);border:1px solid rgba(0,230,118,.5);font-size:11px;font-weight:700;letter-spacing:.6px;color:#eafff3}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pg 1.8s infinite}
+@keyframes pg{0%{box-shadow:0 0 0 0 rgba(0,230,118,.8)}70%{box-shadow:0 0 0 8px rgba(0,230,118,0)}100%{box-shadow:0 0 0 0 rgba(0,230,118,0)}}
+.lang-box{position:relative;pointer-events:auto}
+.lang-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(12,12,22,.86);border:1px solid rgba(255,0,110,.6);color:#fff;font-size:12px;font-weight:600;cursor:pointer}
+.lang-btn i.fa-globe{color:#ff4d94}
+.lang-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;width:210px;max-height:290px;overflow:hidden;flex-direction:column;background:rgba(14,14,24,.98);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:8px;box-shadow:0 16px 38px rgba(0,0,0,.9);z-index:40}
+[dir="rtl"] .lang-menu{right:auto;left:0}
+.lang-menu.open{display:flex}
+.lang-search{width:100%;padding:7px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#fff;font-size:12px;outline:none;margin-bottom:6px}
+.lang-list{overflow-y:auto;max-height:225px;display:flex;flex-direction:column;gap:2px}
+.lang-opt{width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:none;background:transparent;color:#e4e4e7;font-size:12.5px;border-radius:9px;cursor:pointer;text-align:left}
+.lang-opt:hover{background:rgba(255,0,110,.24);color:#fff}
+.lang-opt.active{background:linear-gradient(90deg,rgba(255,0,110,.35),rgba(131,56,236,.3));color:#fff;font-weight:600}
+.lang-opt .ck{color:var(--cyan);font-size:11px;display:none}
+.lang-opt.active .ck{display:inline-block}
+.cover{display:block;width:100%;height:215px;position:relative;overflow:hidden;background:linear-gradient(135deg,#240b36,#c31432)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,8,.35) 0%,transparent 40%,rgba(12,12,20,.98) 100%);pointer-events:none}
+.header{display:flex;flex-direction:column;align-items:center;margin-top:-72px;position:relative;z-index:10;padding:0 20px;text-align:center}
+.dp-wrap{position:relative;width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.dp-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--pink),var(--purple),var(--cyan),var(--orange),var(--pink));animation:spin 4.5s linear infinite;box-shadow:0 0 26px rgba(255,0,110,.5)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dp-in{position:relative;z-index:2;width:124px;height:124px;border-radius:50%;padding:3px;background:#0c0c14;overflow:hidden}
+.dp-in img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#1a1a24}
+.on-dot{position:absolute;bottom:7px;right:7px;z-index:4;width:21px;height:21px;background:var(--green);border:3px solid #0c0c14;border-radius:50%;animation:pg 2s infinite}
+.name{margin-top:14px;font-size:23px;font-weight:800;display:inline-flex;align-items:center;gap:7px;text-shadow:0 2px 14px rgba(255,0,110,.35)}
+.v-icon{font-size:18px;color:#38bdf8}
+.chips{margin-top:10px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:600;color:#e2e8f0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.chip i{color:var(--pink);font-size:10px}
+.chip.c i{color:var(--cyan)}
+.bio{margin-top:12px;font-size:13.5px;color:var(--muted);max-width:350px;line-height:1.55}
+.links{margin-top:24px;padding:0 18px;display:flex;flex-direction:column;gap:14px}
+.btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;background:var(--card);border:1px solid var(--bdr);border-radius:18px;text-decoration:none;color:#fff;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover,.btn:active{transform:translateY(-2px);border-color:rgba(255,0,110,.75);box-shadow:0 10px 24px rgba(255,0,110,.28)}
+.btn.hi{background:linear-gradient(135deg,rgba(255,0,110,.3),rgba(131,56,236,.28),rgba(255,94,0,.22));border:1px solid rgba(255,0,110,.85);box-shadow:0 8px 26px rgba(255,0,110,.3)}
+.btn.hi::before{content:"";position:absolute;top:0;left:-120%;width:65%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-22deg);animation:shim 3.6s infinite;pointer-events:none}
+@keyframes shim{0%,60%{left:-120%}100%{left:150%}}
+.b-left{display:flex;align-items:center;gap:14px;min-width:0}
+.thumb{width:52px;height:52px;border-radius:14px;object-fit:cover;background:#1f1f2e;border:1px solid rgba(255,255,255,.18);flex-shrink:0}
+.f-ico{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--pink),var(--purple));display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex-shrink:0}
+.b-txt{display:flex;flex-direction:column;text-align:left;min-width:0}
+.b-trow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.b-title{font-size:15px;font-weight:700;line-height:1.25}
+.tag{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--orange));color:#fff}
+.b-sub{font-size:12px;color:#cbd5e1;margin-top:3px}
+.arr{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:13px;color:#ff4d94;flex-shrink:0;margin-left:10px}
+[dir="rtl"] .b-txt{text-align:right}
+[dir="rtl"] .arr{margin-left:0;margin-right:10px}
+.tg-bar{margin:22px 18px 0;padding:13px 16px;border-radius:15px;background:linear-gradient(90deg,rgba(0,245,212,.12),rgba(56,189,248,.14));border:1px solid rgba(0,245,212,.38);display:flex;align-items:center;justify-content:center;gap:10px;font-size:12.5px;font-weight:600;color:#e0f2fe;text-decoration:none}
+.tg-bar i{color:#38bdf8;font-size:17px}
+.foot{margin-top:24px;text-align:center;font-size:11.5px;color:#64748b;padding:0 16px}
+</style>
 </head>
 <body>
-
-    <div class="cyber-bg">
-        <div class="cyber-grid"></div>
-        <div class="aurora-orb orb-1"></div>
-        <div class="aurora-orb orb-2"></div>
-        <div class="aurora-orb orb-3"></div>
+<div class="cyber-bg"><div class="cyber-grid"></div><div class="orb o1"></div><div class="orb o2"></div></div>
+<div class="wrap">
+  <div class="top-bar">
+    <div class="live-pill"><span class="live-dot"></span><span id="t-live">ONLINE NOW</span></div>
+    <div class="lang-box" id="lang-box">
+      <button type="button" class="lang-btn" id="lang-btn"><i class="fas fa-globe"></i><span id="t-lang">HI</span><i class="fas fa-chevron-down" style="font-size:10px"></i></button>
+      <div class="lang-menu" id="lang-menu">
+        <input type="text" class="lang-search" id="lang-search" placeholder="Search language..." autocomplete="off">
+        <div class="lang-list" id="lang-list"></div>
+      </div>
     </div>
+  </div>
 
-    <div class="profile-wrapper" id="profile-wrapper">
-        <!-- Top Bar -->
-        <div class="top-floating-bar">
-            <div class="live-pill">
-                <span class="live-dot"></span>
-                <span id="live-pill-text">ONLINE NOW</span>
-            </div>
+  <a id="a-cover" href="https://t.me/+GXPhtYjcaVs4MzQ1" target="_blank" rel="noopener noreferrer" class="cover">
+    <img src="images/bg.jpg" alt="Cover" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop'">
+    <div class="cover-fade"></div>
+  </a>
 
-            <div class="vip-lang-switcher" id="vip-lang-switcher">
-                <button type="button" class="vip-lang-btn" id="vip-lang-toggle" aria-expanded="false">
-                    <i class="fas fa-globe globe-icon"></i>
-                    <span id="vip-current-lang-label">HI</span>
-                    <i class="fas fa-chevron-down" style="font-size: 10px; opacity: 0.85;"></i>
-                </button>
-                <div class="vip-lang-menu" id="vip-lang-menu" role="menu">
-                    <div class="vip-lang-search-box">
-                        <i class="fas fa-search"></i>
-                        <input type="text" class="vip-lang-search-input" id="vip-lang-search" placeholder="Search language..." autocomplete="off">
-                    </div>
-                    <div class="vip-lang-list" id="vip-lang-list"></div>
-                </div>
-            </div>
-        </div>
+  <div class="header">
+    <a id="a-dp" href="https://t.me/+GXPhtYjcaVs4MzQ1" target="_blank" rel="noopener noreferrer" class="dp-wrap">
+      <div class="dp-ring"></div>
+      <div class="dp-in"><img src="images/dp.jpg" alt="DP" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=500&auto=format&fit=crop'"></div>
+      <div class="on-dot"></div>
+    </a>
+    <h1 class="name"><span id="t-name">Riya Sharma VIP</span><i class="fas fa-circle-check v-icon"></i></h1>
+    <div class="chips">
+      <span class="chip"><i class="fas fa-bolt"></i><span id="t-c1">Direct Telegram</span></span>
+      <span class="chip c"><i class="fas fa-shield-halved"></i><span id="t-c2">100% Free Entry</span></span>
+    </div>
+    <p class="bio" id="t-bio">Online Now 🟢 • नीचे दिए गए किसी भी लिंक पर क्लिक करें और सीधे अंदर आएं 🔥👇</p>
+  </div>
 
-        <!-- 1. Cover Photo (Pre-loaded so never black) -->
-        <a id="cover-link" href="https://t.me/+GXPhtYjcaVs4MzQ1" target="_blank" rel="noopener noreferrer" class="cover-link">
-            <img id="cover-img" src="images/bg.jpg" alt="Cover Background"
-                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w
+  <div class="links" id="btn-list">
+    <a href="https://t.me/+GXPhtYjcaVs4MzQ1" target="_blank" rel="noopener noreferrer" class="btn hi">
+      <div class="b-left"><img class="thumb" src="images/1.jpg" alt="VIP" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="f-ico" style="display:none"><i class="fas fa-fire"></i></div><div class="b-txt"><div class="b-trow"><span class="b-title">Watch Full Private Video 🔥</span><span class="tag">VIP</span></div><span class="b-sub">Direct HD Access • Free Entry</span></div></div>
+      <div class="arr"><i class="fas fa-chevron-right"></i></div>
+    </a>
+    <a href="https://t.me/+GXPhtYjcaVs4MzQ1" target="_blank" rel="noopener noreferrer" class="btn">
+      <div class="b-left"><img class="thumb" src="images/2.jpg" alt="Chat" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="f-ico" style="display:none"><i class="fas fa-video"></i></div><div class="b-txt"><div class="b-trow"><span class="b-title">Live Video Chat With Me 💋</span></div><span class="b-sub">Online Now • Tap to Join</span></div></div>
+      <div class="arr"><i class="fas fa-chevron-right"></i></div>
+    </a>
+    <a href="https://t.me/+GXPhtYjcaVs4MzQ1" target="_blank" rel="noopener noreferrer" class="btn">
+      <div class="b-left"><img class="thumb" src="images/3.jpg" alt="Channel" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="f-ico" style="display:none"><i class="fas fa-paper-plane"></i></div><div class="b-txt"><div class="b-trow"><span class="b-title">My Secret Telegram Channel 🔞</span><span class="tag">NEW</span></div><span class="b-sub">Daily New Uploads</span></div></div>
+      <div class="arr"><i class="fas fa-chevron-right"></i></div>
+    </a>
+  </div>
+
+  <a id="a-tg" href="https://t.me/+GXPhtYjcaVs4MzQ1" target="_blank" rel="noopener noreferrer" class="tg-bar">
+    <i class="fab fa-telegram"></i><span id="t-tg">Join Official Telegram Channel • Instant Access</span>
+  </a>
+  <div class="foot" id="t-foot">18+ Adults Only • Private Access</div>
+</div>
+
+<script>
+(function(){
+  const CFG = {
+    name: "Riya Sharma VIP",
+    coverUrl: "https://t.me/+GXPhtYjcaVs4MzQ1",
+    dpUrl: "https://t.me/+GXPhtYjcaVs4MzQ1",
+    tgUrl: "https://t.me/+GXPhtYjcaVs4MzQ1",
+    schedule: [
+      {start:"03:00",end:"05:00",idx:0},
+      {start:"05:00",end:"18:00",idx:1},
+      {start:"18:00",end:"03:00",idx:2}
+    ],
+    buttons: [
+      {title:"Watch Full Private Video 🔥",sub:"Direct HD Access • Free Entry",img:"images/1.jpg",ico:"fa-fire",hi:true,tag:"VIP",links:["https://t.me/+GXPhtYjcaVs4MzQ1","https://t.me/+GXPhtYjcaVs4MzQ1","https://t.me/+GXPhtYjcaVs4MzQ1"]},
+      {title:"Live Video Chat With Me 💋",sub:"Online Now • Tap to Join",img:"images/2.jpg",ico:"fa-video",hi:false,tag:"",links:["https://t.me/+GXPhtYjcaVs4MzQ1","https://t.me/+GXPhtYjcaVs4MzQ1","https://t.me/+GXPhtYjcaVs4MzQ1"]},
+      {title:"My Secret Telegram Channel 🔞",sub:"Daily New Uploads",img:"images/3.jpg",ico:"fa-paper-plane",hi:false,tag:"NEW",links:["https://t.me/+GXPhtYjcaVs4MzQ1","https://t.me/+GXPhtYjcaVs4MzQ1","https://t.me/+GXPhtYjcaVs4MzQ1"]}
+    ]
+  };
+  const LANGS = [
+    {c:"hi",l:"HI",n:"हिन्दी (Hindi)",d:"ltr",live:"ऑनलाइन हैं",c1:"डायरेक्ट टेलीग्राम",c2:"100% फ्री एंट्री",bio:"Online Now 🟢 • नीचे दिए गए किसी भी लिंक पर क्लिक करें और सीधे अंदर आएं 🔥👇",tg:"ऑफिशियल टेलीग्राम चैनल से जुड़ें • तुरंत एक्सेस",f:"18+ Adults Only • Private Access"},
+    {c:"en",l:"EN",n:"English",d:"ltr",live:"ONLINE NOW",c1:"Direct Telegram",c2:"100% Free Entry",bio:"Online Now 🟢 • Tap any link below to enter directly 🔥👇",tg:"Join Official Telegram Channel • Instant Access",f:"18+ Adults Only • Private Access"},
+    {c:"ar",l:"AR",n:"العربية (Arabic)",d:"rtl",live:"متصل الآن",c1:"تيليجرام مباشر",c2:"دخول مجاني",bio:"متصل الآن 🟢 • اضغط على أي رابط بالأسفل للدخول مباشرة 🔥👇",tg:"انضم إلى قناة تيليجرام الرسمية",f:"للبالغين 18+ فقط • وصول خاص"},
+    {c:"bn",l:"BN",n:"বাংলা (Bengali)",d:"ltr",live:"এখন অনলাইন",c1:"ডাইরেক্ট টেলিগ্রাম",c2:"ফ্রি এন্ট্রি",bio:"এখন অনলাইন 🟢 • সরাসরি ভেতরে যেতে নিচের যেকোনো লিঙ্কে ক্লিক করুন 🔥👇",tg:"অফিশিয়াল টেলিগ্রাম চ্যানেলে জয়েন করুন",f:"শুধুমাত্র ১৮+ প্রাপ্তবয়স্কদের জন্য"},
+    {c:"ur",l:"UR",n:"اردو (Urdu)",d:"rtl",live:"آن لائن",c1:"ڈائریکٹ ٹیلی گرام",c2:"مفت انٹری",bio:"ابھی آن لائن 🟢 • براہ راست اندر آنے کے لیے نیچے کلک کریں 🔥👇",tg:"آفیشل ٹیلی گرام چینل جوائن کریں",f:"صرف 18+ بالغوں کے لیے"},
+    {c:"es",l:"ES",n:"Español",d:"ltr",live:"EN LÍNEA",c1:"Telegram Directo",c2:"Gratis",bio:"En línea ahora 🟢 • Toca cualquier enlace abajo para entrar 🔥👇",tg:"Únete al canal oficial de Telegram",f:"Solo mayores de 18+ • Acceso privado"},
+    {c:"fr",l:"FR",n:"Français",d:"ltr",live:"EN LIGNE",c1:"Telegram Direct",c2:"Gratuit",bio:"En ligne 🟢 • Appuyez sur un lien ci-dessous pour entrer 🔥👇",tg:"Rejoindre le canal Telegram officiel",f:"Réservé aux 18+ • Accès privé"},
+    {c:"ru",l:"RU",n:"Русский",d:"ltr",live:"В СЕТИ",c1:"Прямой Telegram",c2:"Бесплатно",bio:"В сети 🟢 • Нажмите на любую ссылку ниже, чтобы войти 🔥👇",tg:"Перейти в официальный Telegram-канал",f:"Только 18+ • Приватный доступ"}
+  ];
+  let cur = "hi";
+  try{ const s=localStorage.getItem("vip_lang"); if(s && LANGS.some(x=>x.c===s)) cur=s; }catch(e){}
+  const clean = u => (typeof u==="string" && /^https?:\/\//i.test(u.trim().replace(/^:+/,""))) ? u.trim().replace(/^:+/,"") : CFG.tgUrl;
+  function slotIdx(){
+    const m = new Date().getHours()*60 + new Date().getMinutes();
+    for(const s of CFG.schedule){
+      const [sh,sm]=s.start.split(":").map(Number), [eh,em]=s.end.split(":").map(Number);
+      const a=sh*60+sm, b=eh*60+em;
+      if(a<=b ? (m>=a && m<b) : (m>=a || m<b)) return s.idx;
+    }
+    return 0;
+  }
+  function render(){
+    const L = LANGS.find(x=>x.c===cur) || LANGS[0], idx = slotIdx();
+    document.documentElement.lang = L.c; document.documentElement.dir = L.d;
+    document.getElementById("a-cover").href = clean(CFG.coverUrl);
+    document.getElementById("a-dp").href = clean(CFG.dpUrl);
+    document.getElementById("a-tg").href = clean(CFG.tgUrl);
+    document.getElementById("t-name").textContent = CFG.name;
+    document.getElementById("t-live").textContent = L.live;
+    document.getElementById("t-c1").textContent = L.c1;
+    document.getElementById("t-c2").textContent = L.c2;
+    document.getElementById("t-bio").textContent = L.bio;
+    document.getElementById("t-tg").textContent = L.tg;
+    document.getElementById("t-foot").textContent = L.f;
+    document.getElementById("t-lang").textContent = L.l;
+    const box = document.getElementById("btn-list");
+    box.innerHTML = CFG.buttons.map(b => `<a href="${clean(b.links[idx])}" target="_blank" rel="noopener noreferrer" class="btn${b.hi?' hi':''}"><div class="b-left"><img class="thumb" src="${b.img}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="f-ico" style="display:none"><i class="fas ${b.ico}"></i></div><div class="b-txt"><div class="b-trow"><span class="b-title">${b.title}</span>${b.tag?`<span class="tag">${b.tag}</span>`:''}</div><span class="b-sub">${b.sub}</span></div></div><div class="arr"><i class="fas fa-chevron-${L.d==='rtl'?'left':'right'}"></i></div></a>`).join("");
+  }
+  const menu=document.getElementById("lang-menu"), btn=document.getElementById("lang-btn"), inp=document.getElementById("lang-search"), list=document.getElementById("lang-list");
+  function drawLangs(q){
+    const f = LANGS.filter(x => x.n.toLowerCase().includes((q||"").toLowerCase()) || x.c.includes((q||"").toLowerCase()));
+    list.innerHTML = f.map(x=>`<button type="button" class="lang-opt${x.c===cur?' active':''}" data-c="${x.c}"><span>${x.n}</span><i class="fas fa-check ck"></i></button>`).join("") || '<div style="padding:10px;text-align:center;font-size:12px;color:#71717a">Not found</div>';
+    list.querySelectorAll(".lang-opt").forEach(el=>el.onclick=()=>{cur=el.dataset.c;try{localStorage.setItem("vip_lang",cur)}catch(e){}menu.classList.remove("open");render();drawLangs(inp.value);});
+  }
+  btn.onclick=e=>{e.stopPropagation();menu.classList.toggle("open");if(menu.classList.contains("open")){inp.value="";drawLangs("");}};
+  inp.oninput=e=>drawLangs(e.target.value);
+  document.onclick=e=>{if(!document.getElementById("lang-box").contains(e.target))menu.classList.remove("open");};
+  try{drawLangs("");render();}catch(e){}
+})();
+</script>
+</body>
+</html>
